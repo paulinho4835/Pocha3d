@@ -1,0 +1,121 @@
+.servicios {
+  padding: 100px 24px;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.servicios::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.servicios-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.servicio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.servicio-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--accent);
+  transition: height var(--transition-base);
+}
+
+.servicio-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+}
+
+.servicio-card:hover::before {
+  height: 100%;
+}
+
+.servicio-icono {
+  font-size: 40px;
+  margin-bottom: 20px;
+  filter: grayscale(0.3);
+  transition: filter var(--transition-base);
+}
+
+.servicio-card:hover .servicio-icono {
+  filter: grayscale(0);
+}
+
+.servicio-titulo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.servicio-descripcion {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.servicio-hover {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all var(--transition-base);
+}
+
+.servicio-card:hover .servicio-hover {
+  color: var(--accent);
+}
+
+.servicio-hover span {
+  transition: transform var(--transition-base);
+}
+
+.servicio-card:hover .servicio-hover span {
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .servicios {
+    padding: 60px 16px;
+  }
+
+  .servicios-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .servicio-card {
+    padding: 24px;
+  }
+}
